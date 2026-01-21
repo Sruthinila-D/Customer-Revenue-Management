@@ -1,0 +1,100 @@
+<div class="container mt-4" *ngIf="!loading">
+
+  <div class="card p-4 shadow-sm">
+    <h3 class="mb-3">Ticket Review</h3>
+
+    <!-- Customer ID -->
+    <div class="mb-3">
+      <strong>Customer ID:</strong> {{ ticket.customer_id }}
+    </div>
+
+    <!-- Subject -->
+    <div class="mb-3">
+      <strong>Subject:</strong> {{ ticket.subject }}
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <strong>Description:</strong>
+      <p>{{ ticket.description }}</p>
+    </div>
+
+    <!-- Status Badge -->
+    <div class="mb-3">
+      <strong>Status:</strong>
+      <span
+        class="badge"
+        [ngClass]="{
+          'bg-warning text-dark': ticket.status === 'Open',
+          'bg-success': ticket.status === 'Solved'
+        }"
+      >
+        {{ ticket.status }}
+      </span>
+    </div>
+
+    <hr />
+
+    <!-- Employee Response (ONLY IF OPEN) -->
+    <div class="mb-3" *ngIf="ticket.status === 'Open'">
+      <label class="form-label">
+        What did you do to resolve this?
+      </label>
+
+      <textarea
+        class="form-control"
+        rows="4"
+        [(ngModel)]="response"
+        #responseRef="ngModel"
+        required
+        minlength="10"
+        placeholder="Enter resolution details..."
+        (blur)="trimAndValidateResponse()"
+      ></textarea>
+
+      <!-- Validation messages -->
+      <div
+        class="text-danger small mt-1"
+        *ngIf="responseRef.touched && (responseRef.invalid || responseHasSpace)"
+      >
+        <div *ngIf="responseRef.errors?.['required']">
+          Resolution details are required
+        </div>
+
+        <div *ngIf="responseRef.errors?.['minlength']">
+          Resolution must be at least 10 characters
+        </div>
+
+        <div *ngIf="responseHasSpace">
+          Resolution cannot be empty or only spaces
+        </div>
+      </div>
+    </div>
+
+    <!-- Solve Button -->
+    <button
+  *ngIf="ticket.status === 'Open'"
+  class="btn btn-success"
+  (click)="solveTicket()"
+  [disabled]="
+    !response ||
+    response.trim().length < 10 ||
+    responseHasSpace
+  "
+>
+  Mark as Solved
+</button>
+
+
+    <!-- Solved Message -->
+    <div *ngIf="ticket.status === 'Solved'" class="alert alert-success mt-3">
+      ✅ This ticket has been resolved.
+    </div>
+
+  </div>
+</div>
+
+<!-- Loading -->
+<div *ngIf="loading" class="text-center mt-5">
+  Loading ticket details...
+</div>

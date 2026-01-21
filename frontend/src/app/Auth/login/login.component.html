@@ -1,0 +1,88 @@
+<div class="login-wrapper">
+  <div class="login-container">
+
+    <!-- LEFT SIDE -->
+    <div class="login-left">
+     
+      <h1>Welcome Back</h1>
+      <p>
+        Manage customers, invoices, and revenue<br />
+        with a secure enterprise platform.
+      </p>
+    <ul class="features">
+    <li>✔ Centralized customer management</li>
+    <li>✔ Real-time invoice tracking</li>
+
+    <li>✔ Transparent revenue insights</li>
+  </ul>
+
+  <p class="tagline">
+    Built for accuracy. Designed for scale.
+  </p>    
+    </div>
+
+<div class="login-right">
+   <div class="logo-container">
+    <img src="assets/image.png" alt="TechNova Logo" class="login-logo" />
+  </div>
+  <h3>User Login</h3>
+
+<!-- Email -->
+<div class="input-group">
+  <i class="fa-solid fa-user icon"></i>
+  <input
+    type="email"
+    [(ngModel)]="email"
+    name="email"
+    #emailRef="ngModel"
+    placeholder="Email address"
+    required
+    email
+  />
+</div>
+
+<p class="error" *ngIf="emailRef.invalid && emailRef.touched">
+  Please enter a valid email address (must include &#64;)
+</p>
+
+
+<div class="input-group password-group">
+  <i class="fa-solid fa-lock icon"></i>
+
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    [(ngModel)]="password"
+    name="password"
+    #passwordRef="ngModel"
+    placeholder="Password"
+    required
+    minlength="8"
+  />
+
+  <i
+    class="fa-solid eye"
+    [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"
+    (click)="showPassword = !showPassword"
+  ></i>
+</div>
+
+
+
+
+
+
+  <!-- <div class="options">
+    <label>
+      <input type="checkbox" /> Remember me
+    </label>
+    <a href="#">Forgot password?</a>
+  </div> -->
+
+  <button class="login-btn" (click)="login()">Login</button>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</div>
+
+
+  </div>
+</div>

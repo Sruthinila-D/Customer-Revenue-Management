@@ -1,0 +1,70 @@
+<div class="container mt-4" *ngIf="!loading">
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow-sm p-4">
+        <h2 class="mb-4 text-center">Invoice Details</h2>
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Invoice No</div>
+          <div class="col-8">{{ invoice.invoice_number }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Invoice Date</div>
+          <div class="col-8">{{ invoice.invoice_date | date }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Due Date</div>
+          <div class="col-8">{{ invoice.due_date | date }}</div>
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Subtotal</div>
+          <div class="col-8">₹{{ invoice.subtotal }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Tax</div>
+          <div class="col-8">₹{{ invoice.tax_amount }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Discount</div>
+          <div class="col-8">₹{{ invoice.discount }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Total</div>
+          <div class="col-8 fw-bold">₹{{ invoice.total_amount }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Payment Method</div>
+          <div class="col-8">{{ invoice.payment_method }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-4 fw-semibold">Status</div>
+          <div class="col-8">
+            <span
+              class="badge"
+              [ngClass]="{
+                'bg-success': invoice.status === 'Paid',
+                'bg-warning text-dark': invoice.status !== 'Paid'
+              }"
+            >
+              {{ invoice.status }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

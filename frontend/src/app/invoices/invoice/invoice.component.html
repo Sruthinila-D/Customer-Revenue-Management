@@ -1,0 +1,162 @@
+<div class="container mt-4">
+
+
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Invoices</h2>
+    <button class="btn btn-success" (click)="addInvoice()">
+      ➕ Add Invoice
+    </button>
+  </div>
+
+  <!-- 🔍 Search & Filter -->
+  <div class="row mb-3">
+     <div class="col-md-4">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search by Invoice ID"
+      [(ngModel)]="searchInvoiceId"
+      (ngModelChange)="applyFilters()"
+    />
+  </div>
+
+  <div class="col-md-4">
+  <input
+    type="text"
+    class="form-control"
+    placeholder="Search by Customer ID"
+    [(ngModel)]="searchCustomerId"
+    (ngModelChange)="applyFilters()"
+  />
+</div>
+
+
+    <div class="col-md-4">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedStatus"
+        (change)="applyFilters()"
+      >
+        <option value="">All Status</option>
+        <option value="paid">Paid</option>
+        <option value="pending">Pending</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 📋 Table -->
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 invoice-table">
+        <thead class="table-light sticky-top">
+          <tr>
+            <th class="ps-4">Invoice ID</th>
+            <th>Invoice No</th>
+            <th>Customer ID</th>
+            <th>Customer Name</th>
+            <th>Invoice Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th class="text-center">Actions</th>
+            <th class="text-center pe-4">Download</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let i of paginatedInvoices">
+            <td class="ps-4 fw-semibold">{{ i.invoice_id }}</td>
+            <td class="fw-semibold">{{ i.invoice_number }}</td>
+            <td >{{ i.cust_id }}</td>
+            <td>{{ i.customer_name }}</td>
+            <td>{{ i.invoice_date | date:'dd-MMM-yyyy' }}</td>
+            <td class="fw-semibold">₹{{ i.total_amount }}</td>
+
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [ngClass]="{
+                  'bg-success-subtle text-success': i.status?.toLowerCase() === 'paid',
+                  'bg-warning-subtle text-warning': i.status?.toLowerCase() === 'pending',
+                  'bg-danger-subtle text-danger': i.status?.toLowerCase() === 'overdue'
+                }"
+              >
+                {{ i.status | titlecase }}
+              </span>
+            </td>
+
+            <!-- ACTIONS -->
+            <td class="text-center">
+              <div class="btn-group">
+                <button
+                  class="btn btn-sm btn-outline-info"
+                  (click)="viewInvoice(i.id)"
+                >
+                  View
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-primary"
+                  (click)="editInvoice(i.id)"
+                >
+                  Edit
+                </button>
+              </div>
+            </td>
+
+            <!-- DOWNLOAD -->
+            <td class="text-center pe-4">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary rounded-pill px-3"
+                (click)="downloadPdf(i)"
+              >
+                PDF
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedInvoices.length === 0">
+            <td colspan="9" class="text-center text-muted py-4">
+              No invoices found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- 📄 Pagination -->
+  <!-- 📄 Pagination -->
+<nav class="pagination-container" *ngIf="totalPages > 1">
+  <ul class="pagination justify-content-center mb-0">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button class="page-link" (click)="changePage(currentPage - 1)">
+        Previous
+      </button>
+    </li>
+
+    <li
+      class="page-item"
+      *ngFor="let page of [].constructor(totalPages); let i = index"
+      [class.active]="currentPage === i + 1"
+    >
+      <button class="page-link" (click)="changePage(i + 1)">
+        {{ i + 1 }}
+      </button>
+    </li>
+
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button class="page-link" (click)="changePage(currentPage + 1)">
+        Next
+      </button>
+    </li>
+  </ul>
+</nav>
+
+
+</div>

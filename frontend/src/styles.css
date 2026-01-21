@@ -1,0 +1,51 @@
+/* You can add global styles to this file, and also import other style files */
+/* ===== GLOBAL MODAL BACKDROP ===== */
+.modal-backdrop-custom {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 99999;
+}
+
+/* ===== MODAL CARD ===== */
+.logout-modal {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+
+  width: 380px;
+  max-width: 90%;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+
+  animation: popupScale 0.2s ease-out;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ===== POPUP ANIMATION ===== */
+@keyframes popupScale {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

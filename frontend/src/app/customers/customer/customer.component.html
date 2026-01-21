@@ -1,0 +1,144 @@
+<div class="container mt-4">
+
+
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+      
+    <h2>Customers</h2>
+    <button class="btn btn-success" (click)="goToAddCustomer()">
+      ➕ Add New Customer
+    </button>
+  </div>
+
+  <!-- 🔍 Search & Filter -->
+  <div class="row mb-3">
+      <div class="col-md-4">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search by Customer ID"
+      [(ngModel)]="searchCustomerId"
+      (ngModelChange)="applyFilters()"
+    />
+  </div>
+
+  <!-- Search by Customer Name -->
+  <div class="col-md-4">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search by Customer Name"
+      [(ngModel)]="searchCustomerName"
+      (ngModelChange)="applyFilters()"
+    />
+  </div>
+
+    <div class="col-md-4">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedCity"
+        (change)="applyFilters()"
+      >
+        <option value="">All Cities</option>
+        <option *ngFor="let city of cities" [value]="city">
+          {{ city }}
+        </option>
+      </select>
+    </div>
+  </div>
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 customer-table">
+        <thead class="table-light sticky-top">
+          <tr>
+            <th class="ps-4">Customer ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>City</th>
+            <th>Status</th>
+            <th class="text-center pe-4">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of paginatedCustomers">
+            <td class="ps-4 fw-semibold">{{ c.cust_id }}</td>
+            <td>{{ c.name }}</td>
+            <td class="text-muted">{{ c.email }}</td>
+            <td>{{ c.phone }}</td>
+            <td>{{ c.city }}</td>
+
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [ngClass]="{
+                  'bg-success-subtle text-success': c.status === 'active',
+                  'bg-secondary-subtle text-secondary': c.status !== 'active'
+                }"
+              >
+                {{ c.status | titlecase }}
+              </span>
+            </td>
+
+            <td class="text-center pe-4">
+              <div class="btn-group">
+                <button
+                  class="btn btn-sm btn-outline-info"
+                  (click)="viewCustomer(c.cust_id)"
+                >
+                  View
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-primary"
+                  (click)="editCustomer(c.cust_id)"
+                >
+                  Edit
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedCustomers.length === 0">
+            <td colspan="7" class="text-center text-muted py-4">
+              No customers found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- 📄 Pagination -->
+    <nav class="pagination-wrapper" *ngIf="totalPages > 1">
+    <ul class="pagination justify-content-center mb-0">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="changePage(currentPage - 1)">
+          Previous
+        </button>
+      </li>
+
+      <li
+        class="page-item"
+        *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.active]="currentPage === i + 1"
+      >
+        <button class="page-link" (click)="changePage(i + 1)">
+          {{ i + 1 }}
+        </button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link" (click)="changePage(currentPage + 1)">
+          Next
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+</div>

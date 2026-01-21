@@ -1,0 +1,92 @@
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="brand">
+    <img src="assets/image.png" alt="Logo" class="icon" />
+    TechNova Solutions
+  </div>
+
+  <!-- USER CLICK AREA -->
+  <div class="user" #userBtn (click)="toggleUserMenu($event)">
+    <img src="assets/image1.png" alt="User" class="user-icon" />
+    <span>{{ customerName }} - {{ customerId }}</span>
+  </div>
+</div>
+
+<!-- USER DROPDOWN CARD -->
+<div class="user-menu" *ngIf="showUserMenu" #userMenu>
+  <div class="user-menu-header">
+    {{ customerName }} - {{ customerId }}
+  </div>
+
+  <div class="user-menu-divider"></div>
+
+  <button class="user-menu-logout" (click)="openLogoutDialog()">
+    Logout
+  </button>
+</div>
+
+
+
+<!-- CUSTOMER NAV -->
+<div class="nav-bar">
+  <div class="nav-links">
+
+    <button
+      *ngIf="showBackButton"
+      class="back-btn"
+      (click)="goBack()"
+      title="Go back"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <a
+      routerLink="/customer/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Dashboard
+    </a>
+
+    <a
+      routerLink="/customer/invoice"
+      routerLinkActive="active"
+    >
+      Invoices
+    </a>
+
+    <a
+      routerLink="/customer/tickets"
+      routerLinkActive="active"
+    >
+      Raise Ticket
+    </a>
+
+  </div>
+</div>
+
+<!-- CUSTOMER PAGE CONTENT -->
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div class="modal-backdrop-custom" *ngIf="showLogoutDialog">
+  <div class="logout-modal">
+    <h5>Confirm Logout</h5>
+    <p>Are you sure you want to logout?</p>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" (click)="closeLogoutDialog()">
+        Cancel
+      </button>
+      <button class="btn btn-danger" (click)="confirmLogout()">
+        Yes, Logout
+      </button>
+    </div>
+  </div>
+</div>

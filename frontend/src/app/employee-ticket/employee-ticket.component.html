@@ -1,0 +1,115 @@
+<div class="container mt-4">
+  <h2>Customer Tickets</h2>
+<div class="card mb-3 shadow-sm">
+  <div class="card-body">
+
+    <div class="row g-3 align-items-end">
+
+      <!-- Ticket ID -->
+      <div class="col-md-3">
+        <label class="form-label">Ticket ID</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="e.g. 21"
+          [(ngModel)]="searchTicketId"
+        />
+      </div>
+
+      <!-- From Date -->
+      <div class="col-md-3">
+        <label class="form-label">From Date</label>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="fromDate"
+        />
+      </div>
+
+      <!-- To Date -->
+      <div class="col-md-3">
+        <label class="form-label">To Date</label>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="toDate"
+          [min]="fromDate"
+        />
+      </div>
+      <div class="text-danger small mt-1" *ngIf="dateError">
+  To Date should be greater than or equal to From Date
+</div>
+
+
+      <!-- Status -->
+      <div class="col-md-2">
+        <label class="form-label">Status</label>
+        <select
+          class="form-select"
+          [(ngModel)]="statusFilter"
+        >
+          <option value="">All</option>
+          <option value="Open">Open</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+
+      <!-- Reset Icon -->
+      <div class="col-md-1 text-center">
+        <button
+  type="button"
+  class="btn btn-outline-secondary btn-sm"
+  title="Reset Filters"
+  (click)="resetFilters()"
+>
+  <i class="fa-solid fa-rotate-left"></i>
+</button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+  <table class="table table-bordered" *ngIf="tickets.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Subject</th>
+        <th>Created At</th>
+        <th>Status</th>
+        <th>Action</th>
+        
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let t of filteredTickets()">
+        <td><strong>{{t.id}}</strong></td>
+        <td>{{ t.customer_name }}</td>
+        <td>{{ t.subject }}</td>
+        <td>{{ t.created_at | date:'medium' }}</td>
+        <td>
+          <span class="badge" [ngClass]="getStatusClass(t.status)">
+            {{ t.status }}
+          </span>
+        </td>
+        <td>
+          <a
+            class="btn btn-sm btn-outline-primary"
+            [routerLink]="['/tickets/review', t.id]"
+          >
+            Review
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="tickets.length === 0">
+    No tickets found.
+  </p>
+</div>

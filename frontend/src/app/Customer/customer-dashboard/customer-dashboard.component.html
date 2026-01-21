@@ -1,0 +1,78 @@
+<div class="dashboard-container">
+
+  <!-- Header -->
+  <h2 class="welcome-text">
+    Welcome back, {{ customer?.name }}!
+  </h2>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+
+    <div class="stat-card dark-blue">
+      <p>Total Revenue</p>
+      <h3>₹{{ totalRevenue | number:'1.2-2' }}</h3>
+      <span>Paid Revenue from Invoice</span>
+    </div>
+
+    <div class="stat-card blue">
+      <p>Outstanding Balance</p>
+      <h3>₹{{ outstandingAmount | number:'1.2-2' }}</h3>
+      <span>{{ pendingCount }} invoices pending</span>
+    </div>
+
+    <div class="stat-card light-blue">
+      <p>Total Invoices</p>
+      <h3>{{ invoices.length }}</h3>
+      <span>Count of Invoice Received</span>
+    </div>
+
+  </div>
+
+<!-- INVOICES + CHART -->
+<div class="card-section">
+  <div class="invoice-chart-wrapper">
+
+    <!-- RECENT INVOICES -->
+    <div class="invoice-list">
+      <h4>Recent Invoices</h4>
+
+      <div class="invoice-list-content">
+        <div
+          class="invoice-row"
+          *ngFor="let inv of invoices | slice:0:8"
+        >
+          <div>
+            <strong>{{ inv.invoice_number }}</strong>
+          </div>
+
+          <div class="amount">₹{{ inv.total_amount }}</div>
+
+          <span
+            class="status"
+            [ngClass]="inv.status === 'Paid' ? 'paid' : 'pending'"
+          >
+            {{ inv.status }}
+          </span>
+        </div>
+      </div>
+
+      <a class="view-all" routerLink="/customer/invoice">
+        View all invoices →
+      </a>
+    </div>
+
+    <!-- REVENUE TREND -->
+    <div class="invoice-chart">
+      <h4>Revenue Trend</h4>
+      <p class="chart-subtitle">Monthly paid invoices</p>
+
+      <div class="chart-container">
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+</div>

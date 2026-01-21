@@ -1,0 +1,45 @@
+<div class="container mt-4" *ngIf="!loading">
+
+  <div class="card p-4 shadow-sm">
+    <h3 class="mb-3">Ticket Details</h3>
+
+    <div class="mb-2">
+      <strong>Subject:</strong> {{ ticket.subject }}
+    </div>
+
+    <div class="mb-2">
+      <strong>Description:</strong>
+      <p>{{ ticket.description }}</p>
+    </div>
+
+    <div class="mb-2">
+      <strong>Status:</strong>
+      <span
+        class="badge"
+        [ngClass]="{
+          'bg-warning text-dark': ticket.status === 'Open',
+          'bg-success': ticket.status === 'Solved'
+        }"
+      >
+        {{ ticket.status }}
+      </span>
+    </div>
+
+    <div *ngIf="ticket.status === 'Solved'" class="mt-4">
+      <hr />
+      <h5>Resolution from Support</h5>
+      <div class="alert alert-success">
+        {{ ticket.employee_response }}
+      </div>
+    </div>
+
+    <div *ngIf="ticket.status === 'Open'" class="alert alert-info mt-4">
+      ⏳ Your ticket is being reviewed by our support team.
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center mt-5">
+  Loading ticket details...
+</div>

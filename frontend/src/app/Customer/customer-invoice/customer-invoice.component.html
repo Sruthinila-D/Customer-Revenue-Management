@@ -1,0 +1,143 @@
+<div class="container mt-4">
+
+  <h2>Invoices</h2>
+
+  <!-- Search & Filter -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by invoice number"
+        [(ngModel)]="searchText"
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="col-md-3">
+      <select
+        class="form-select"
+        [(ngModel)]="statusFilter"
+        (change)="applyFilters()"
+      >
+        <option value="All">All Status</option>
+        <option value="Paid">Paid</option>
+        <option value="Pending">Pending</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <p *ngIf="loading">Loading invoices...</p>
+
+  <!-- Error -->
+  <p *ngIf="error" class="text-danger">{{ error }}</p>
+
+<div class="card shadow-sm border-0 mt-3">
+  <div class="card-body p-0">
+
+    <div class="table-responsive">
+      <table
+        *ngIf="paginatedInvoices.length > 0"
+        class="table table-hover align-middle mb-0 invoice-table"
+      >
+        <thead class="table-light sticky-top">
+          <tr>
+            <th class="ps-4">Invoice No</th>
+            <th>Date</th>
+            <th>Due Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th class="text-center">Action</th>
+            <th class="text-center pe-4">Download</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let inv of paginatedInvoices">
+            <td class="ps-4 fw-semibold">
+              {{ inv.invoice_number }}
+            </td>
+
+            <td>{{ inv.invoice_date | date:'dd-MMM-yyyy' }}</td>
+            <td>{{ inv.due_date | date:'dd-MMM-yyyy' }}</td>
+
+            <td class="fw-medium">₹{{ inv.total_amount }}</td>
+
+            <td>
+              <span
+                class="badge rounded-pill px-3 py-2"
+                [ngClass]="{
+                  'bg-success-subtle text-success': inv.status === 'Paid',
+                  'bg-warning-subtle text-warning': inv.status !== 'Paid'
+                }"
+              >
+                {{ inv.status }}
+              </span>
+            </td>
+
+            <td class="text-center">
+              <button
+                class="btn btn-sm btn-outline-primary rounded-pill px-3"
+                [routerLink]="['/customer/invoice/view', inv.id]"
+              >
+                View
+              </button>
+            </td>
+
+            <td class="text-center pe-4">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                (click)="downloadPdf(inv)"
+              >
+               PDF
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedInvoices.length === 0">
+            <td colspan="7" class="text-center text-muted py-4">
+              No invoices found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- Pagination -->
+<nav *ngIf="totalPages > 1">
+  <ul class="pagination justify-content-center">
+    <li
+      class="page-item"
+      [class.disabled]="currentPage === 1"
+    >
+      <button class="page-link" (click)="changePage(currentPage - 1)">
+        Previous
+      </button>
+    </li>
+
+    <li
+      class="page-item"
+      *ngFor="let page of [].constructor(totalPages); let i = index"
+      [class.active]="currentPage === i + 1"
+    >
+      <button class="page-link" (click)="changePage(i + 1)">
+        {{ i + 1 }}
+      </button>
+    </li>
+
+    <li
+      class="page-item"
+      [class.disabled]="currentPage === totalPages"
+    >
+      <button class="page-link" (click)="changePage(currentPage + 1)">
+        Next
+      </button>
+    </li>
+  </ul>
+</nav>

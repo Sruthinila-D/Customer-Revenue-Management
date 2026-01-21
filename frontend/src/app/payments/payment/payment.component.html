@@ -1,0 +1,88 @@
+<div class="container mt-4">
+
+  <button
+    class="btn btn-outline-secondary mb-3"
+    routerLink="/dashboard"
+  >
+    ← Back
+  </button>
+
+  <h2 class="mb-3">Payments</h2>
+
+<div class="table-responsive">
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Invoice ID</th>
+        <th>Amount</th>
+        <th>Method</th>
+        <th>Reference</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th class="text-center">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of payments">
+        <td>{{ p.id }}</td>
+
+        <td>{{ p.invoice_id }}</td>
+
+        <td>₹{{ p.amount }}</td>
+
+        <td>
+          <span *ngIf="p.payment_method; else noMethod">
+            {{ p.payment_method }}
+          </span>
+          <ng-template #noMethod>
+            <span class="text-muted">—</span>
+          </ng-template>
+        </td>
+
+        <td>
+          <span *ngIf="p.reference_no; else noRef">
+            {{ p.reference_no }}
+          </span>
+          <ng-template #noRef>
+            <span class="text-muted">—</span>
+          </ng-template>
+        </td>
+
+        <td>{{ p.payment_date | date:'dd MMM yyyy' }}</td>
+
+        <td>
+          <span
+            class="badge"
+            [ngClass]="{
+              'bg-success': p.status?.toLowerCase() === 'paid',
+              'bg-warning text-dark': p.status?.toLowerCase() === 'pending',
+              'bg-danger': p.status?.toLowerCase() === 'failed'
+            }"
+          >
+            {{ p.status | titlecase }}
+          </span>
+        </td>
+
+        <td class="text-center">
+          <button
+            class="btn btn-sm btn-outline-primary"
+            (click)="viewPayment(p.id)"
+          >
+            View
+          </button>
+        </td>
+      </tr>
+
+      <tr *ngIf="payments.length === 0">
+        <td colspan="8" class="text-center text-muted">
+          No payments found
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+</div>

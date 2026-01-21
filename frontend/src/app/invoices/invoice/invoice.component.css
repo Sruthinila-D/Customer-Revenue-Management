@@ -1,0 +1,17 @@
+/* Scrollable table */
+.table-container {
+  max-height: 420px;   /* adjust as needed */
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+}
+
+/* Sticky pagination */
+.pagination-container {
+  position: sticky;
+  bottom: 0;
+  background: #ffffff;
+  padding: 10px 0;
+  z-index: 10;
+  border-top: 1px solid #dee2e6;
+}

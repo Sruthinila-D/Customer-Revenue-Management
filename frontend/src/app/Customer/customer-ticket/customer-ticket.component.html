@@ -1,0 +1,221 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Tickets</h2>
+    <button class="btn btn-primary" (click)="showForm = true" *ngIf="!showForm">
+      Raise Ticket
+    </button>
+  </div>
+  <div class="card mb-3 shadow-sm" *ngIf="!showForm">
+  <div class="card-body">
+
+    <div class="row g-3 align-items-end">
+
+      <!-- Ticket ID -->
+      <div class="col-md-3">
+        <label class="form-label">Ticket ID</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="e.g. 21"
+          [(ngModel)]="searchTicketId"
+        />
+      </div>
+
+      <!-- From Date -->
+      <div class="col-md-3">
+        <label class="form-label">From Date</label>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="fromDate"
+        />
+      </div>
+
+      <!-- To Date -->
+      <div class="col-md-3">
+        <label class="form-label">To Date</label>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="toDate"
+          [min]="fromDate"
+        />
+      </div>
+      <div class="text-danger small mt-1" *ngIf="dateError">
+  To Date should be greater than or equal to From Date
+</div>
+
+
+      <!-- Status -->
+      <div class="col-md-2">
+        <label class="form-label">Status</label>
+        <select
+          class="form-select"
+          [(ngModel)]="statusFilter"
+        >
+          <option value="">All</option>
+          <option value="Open">Open</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+
+      <!-- Reset Icon -->
+      <div class="col-md-1 text-center">
+        <button
+  type="button"
+  class="btn btn-outline-secondary btn-sm"
+  title="Reset Filters"
+  (click)="resetFilters()"
+>
+  <i class="fa-solid fa-rotate-left"></i>
+</button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- Raise Ticket Form -->
+  <div class="card p-3 mb-4" *ngIf="showForm">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0">Raise a Ticket</h5>
+
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close"
+        (click)="closeForm()"
+      ></button>
+    </div>
+
+    <form #ticketForm="ngForm" novalidate>
+
+      <!-- Subject -->
+      <div class="mb-3">
+        <label class="form-label">Subject</label>
+        <input
+          class="form-control"
+          name="subject"
+          [(ngModel)]="subject"
+          #subjectRef="ngModel"
+          required
+          minlength="10"
+          placeholder="Enter subject"
+        />
+
+        <div class="text-danger small"
+             *ngIf="subjectRef.invalid && subjectRef.touched">
+
+          <div *ngIf="subjectRef.errors?.['required']">
+            Subject is required
+          </div>
+
+          <div *ngIf="subjectRef.errors?.['minlength']">
+            Subject must be at least 10 characters
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label class="form-label">Describe your issue</label>
+        <textarea
+          class="form-control"
+          rows="3"
+          name="description"
+          [(ngModel)]="description"
+          #descRef="ngModel"
+          required
+          minlength="20"
+          placeholder="Describe your issue in detail"
+        ></textarea>
+
+        <div class="text-danger small"
+             *ngIf="descRef.invalid && descRef.touched">
+
+          <div *ngIf="descRef.errors?.['required']">
+            Description is required
+          </div>
+
+          <div *ngIf="descRef.errors?.['minlength']">
+            Description must be at least 20 characters
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button
+        class="btn btn-success"
+        (click)="raiseTicket()"
+        [disabled]="ticketForm.invalid"
+      >
+        Submit
+      </button>
+
+    </form>
+  </div>
+
+  <div *ngIf="!showForm">
+    
+      <div class="card-body">
+        <p *ngIf="tickets.length === 0" class="text-center text-muted py-4">
+          No tickets raised yet.
+        </p>
+
+        <div class="table-responsive" *ngIf="tickets.length > 0">
+          <table class="table table-bordered table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Description</th>
+                <th>Created at</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let ticket of filteredTickets()">
+                <td><strong>{{ ticket.id }}</strong></td>
+                <td>{{ ticket.subject }}</td>
+                <td>{{ ticket.description }}</td>
+                <td>{{ ticket.created_at | date:'medium' }}</td>
+                <td>
+                  <span
+                    class="badge"
+                    [ngClass]="getStatusClass(ticket.status)"
+                  >
+                    {{ ticket.status }}
+                  </span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline-primary btn-sm"
+                    (click)="viewTicket(ticket.id)"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+  </div>
+
+</div>
+<!-- Success Popup -->
+<div class="success-overlay" *ngIf="showSuccessPopup">
+  <div class="success-popup">
+    <i class="fa-solid fa-circle-check"></i>
+    <p>{{ successMessage }}</p>
+  </div>
+</div>

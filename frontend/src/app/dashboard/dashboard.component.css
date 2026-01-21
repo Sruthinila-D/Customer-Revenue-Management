@@ -1,0 +1,173 @@
+/* Layout */
+.dashboard-wrapper {
+  padding: 16px;
+  background: #f4f9ff;
+  min-height: 100vh;
+}
+
+.welcome-text {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Stat cards */
+.stat-card {
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(13, 110, 253, 0.15);
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.stat-card h2 {
+  margin: 8px 0;
+}
+
+.stat-card span {
+  font-size: 13px;
+}
+
+.stat-card.blue {
+  background: linear-gradient(135deg, #0d6efd, #084298);
+}
+
+.stat-card.light-blue {
+  background: linear-gradient(135deg, #4dabf7, #1c7ed6);
+}
+
+.stat-card.sky {
+  background: linear-gradient(135deg, #74c0fc, #339af0);
+}
+
+/* Section card */
+.section-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Invoice + Chart wrapper */
+.invoice-chart-wrapper {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Shared panel styles */
+.invoice-list,
+.invoice-chart {
+  background: #f8fbff;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 360px;
+}
+
+/* Invoice list */
+.invoice-list {
+  flex: 1.2;
+}
+
+.invoice-list-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.invoice-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.invoice-item:last-child {
+  border-bottom: none;
+}
+
+.invoice-left small {
+  display: block;
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.invoice-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* centers amount horizontally */
+  justify-content: center;  /* centers amount vertically */
+  gap: 6px;
+  min-width: 110px;
+}
+
+.amount {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+}
+
+
+/* Badges */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.badge.paid {
+  background: #d3f9d8;
+  color: #2b8a3e;
+}
+
+.badge.pending {
+  background: #fff3bf;
+  color: #9c6f00;
+}
+
+/* Chart */
+.invoice-chart {
+  flex: 1;
+}
+
+.chart-subtitle {
+  font-size: 13px;
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+
+.chart-container {
+  flex: 1;
+  position: relative;
+}
+
+.invoice-chart canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Link */
+.link {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+/* Scrollbar polish */
+.invoice-list-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.invoice-list-content::-webkit-scrollbar-thumb {
+  background: #cfe2ff;
+  border-radius: 10px;
+}

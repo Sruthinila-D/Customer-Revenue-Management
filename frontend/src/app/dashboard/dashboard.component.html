@@ -1,0 +1,80 @@
+<div class="dashboard-wrapper">
+
+  <h3 class="welcome-text">Welcome back, John!</h3>
+
+  <!-- STATS -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="stat-card blue">
+        <p>Total Revenue</p>
+        <h2>₹{{ totalRevenue }}</h2>
+        <span>Paid Revenue from Invoice</span>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="stat-card light-blue">
+        <p>Outstanding Balance</p>
+        <h2>₹{{ outstandingBalance }}</h2>
+        <span>{{ pendingInvoicesCount }} invoices pending</span>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="stat-card sky">
+        <p>Active Clients</p>
+        <h2>{{ activeClients }}</h2>
+        <span>+{{ newClientsThisMonth }} this month</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVOICES + CHART -->
+  <div class="section-card">
+    <div class="invoice-chart-wrapper">
+
+      <!-- RECENT INVOICES -->
+      <div class="invoice-list">
+        <h6 class="section-title">Recent Invoices</h6>
+
+        <div class="invoice-list-content">
+        <div class="invoice-item" *ngFor="let inv of recentInvoices">
+
+  <div class="invoice-left">
+    <strong>{{ inv.invoice_number }}</strong>
+    <small>Customer ID: {{ inv.cust_id }}</small>
+  </div>
+
+  <!-- TRUE CENTER -->
+  <div class="invoice-amount">
+    ₹{{ inv.total_amount }}
+  </div>
+
+  <div class="invoice-status">
+    <span
+      class="badge"
+      [ngClass]="inv.status?.toLowerCase()">
+      {{ inv.status | titlecase }}
+    </span>
+  </div>
+
+</div>
+
+        </div>
+
+        <a routerLink="/invoices" class="link">View all invoices →</a>
+      </div>
+
+      <!-- REVENUE TREND -->
+      <div class="invoice-chart">
+        <h6 class="section-title">Revenue Trend</h6>
+        <p class="chart-subtitle">Monthly paid invoices</p>
+        <div class="chart-container">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

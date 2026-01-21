@@ -1,0 +1,52 @@
+<div class="container mt-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Raise Ticket</h2>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="close()"
+    ></button>
+  </div>
+
+  <!-- Subject -->
+  <div class="mb-3">
+    <label class="form-label">Subject</label>
+    <input
+      class="form-control"
+      [(ngModel)]="subject"
+      (input)="onSubjectInput()"
+      (blur)="validateSubject()"
+    />
+    <div class="text-danger small mt-1" *ngIf="subjectSpaceOnly">
+      Subject cannot contain only spaces
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea
+      class="form-control"
+      rows="4"
+      [(ngModel)]="description"
+      (input)="onDescriptionInput()"
+      (blur)="validateDescription()"
+    ></textarea>
+    <div class="text-danger small mt-1" *ngIf="descriptionSpaceOnly">
+      Description cannot contain only spaces
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <button
+    class="btn btn-success"
+    (click)="submit()"
+    [disabled]="subjectSpaceOnly || descriptionSpaceOnly"
+  >
+    Submit Ticket
+  </button>
+
+</div>
